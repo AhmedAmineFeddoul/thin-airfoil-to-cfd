@@ -1,0 +1,17 @@
+# Gate 2 mesh study on v2 meshes (wake shear fixed). 4412 L3 pending a mesher fix.
+meshstudy2\naca2412_L1_a04
+meshstudy2\naca2412_L1_a12
+meshstudy2\naca2412_L2_a04
+meshstudy2\naca2412_L2_a12
+meshstudy2\naca2412_L3_a04
+meshstudy2\naca2412_L3_a12
+meshstudy2\naca0012_L1_a04
+meshstudy2\naca0012_L1_a12
+meshstudy2\naca0012_L2_a04
+meshstudy2\naca0012_L2_a12
+meshstudy2\naca0012_L3_a04
+meshstudy2\naca0012_L3_a12
+meshstudy2\naca4412_L1_a04
+meshstudy2\naca4412_L1_a12
+meshstudy2\naca4412_L2_a04
+meshstudy2\naca4412_L2_a12

@@ -115,22 +115,38 @@ def march(code: str, spec: CGridSpec):
         n[-1] = (0.0, 1.0)
         Q = P + ds[k] * n
         # Laplacian smoothing of the new layer (none at the wall, growing outward).
-        # Only the along-layer part is applied while the layer is thin compared with the
-        # point spacing along it; otherwise smoothing on a tightly curved layer (the LE)
-        # pulls points inward by more than the layer height and folds cells.
+        # While a layer is thin compared with the point spacing along it, a move that is
+        # large compared with the layer height damages the cells, so it is scaled by the
+        # aspect-ratio factor f = height / spacing:
+        #  - the normal part everywhere (on the tightly curved LE it folds cells);
+        #  - the along-layer part on the WAKE columns. There the spacing is geometric, the
+        #    plain midpoint lies downstream of each point, and full smoothing dragged the
+        #    wake lines downstream layer after layer until near-wake cells were under 1 deg
+        #    (SU2 diverged on them, 6 Dec 2026). Wake lines march straight by design, so
+        #    nothing is lost.
+        # Airfoil columns keep the full along-layer part: it spreads the lines that converge
+        # at the concave TE corner (without it the fine 4412 grid folds about 0.5 c out).
         w_pos = 0.0 if k < 8 else min(0.5, 0.03 * (k - 8))
+        wake_cols = np.zeros(len(P), bool)
+        wake_cols[:i_lo] = True
+        wake_cols[i_up + 1:] = True
         for _ in range(0 if k < 8 else 2 + int(12 * frac)):
             nq = _normals(Q)
             sp = np.zeros(len(Q))
             sp[1:-1] = 0.5 * (np.linalg.norm(Q[2:] - Q[1:-1], axis=1) + np.linalg.norm(Q[1:-1] - Q[:-2], axis=1))
-            f_n = np.clip(ds[k] / np.maximum(sp, 1e-30), 0.0, 1.0)
+            f_ar = np.clip(ds[k] / np.maximum(sp, 1e-30), 0.0, 1.0)
+            f_t = np.where(wake_cols, f_ar, 1.0)
             d = np.zeros_like(Q)
             d[1:-1] = w_pos * (0.5 * (Q[:-2] + Q[2:]) - Q[1:-1])
             dn = np.sum(d * nq, axis=1)[:, None] * nq
-            Q = Q + (d - dn) + f_n[:, None] * dn
+            Q = Q + f_t[:, None] * (d - dn) + f_ar[:, None] * dn
             Q[0, 0] = P[0, 0]
             Q[-1, 0] = P[-1, 0]   # keep the outlet line vertical
         X[k + 1] = Q
+    # The outer boundary is the target curve itself (semicircle about the TE plus the
+    # straight wake edges). Left to the smoother, the last layer let neighbouring wake
+    # lines above the TE converge onto one point (3 deg cells at the far field).
+    X[-1] = T
     return X, i_lo, i_up, dict(growth_normal=g, growth_wake=gw, ds_te=ds_te)
 
 
