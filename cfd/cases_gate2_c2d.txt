@@ -1,0 +1,19 @@
+# Gate 2 mesh study on Construct2D meshes (cfd\meshes_c2d)
+meshstudy3\naca2412_L1_a04
+meshstudy3\naca2412_L1_a12
+meshstudy3\naca2412_L2_a04
+meshstudy3\naca2412_L2_a12
+meshstudy3\naca2412_L3_a04
+meshstudy3\naca2412_L3_a12
+meshstudy3\naca0012_L1_a04
+meshstudy3\naca0012_L1_a12
+meshstudy3\naca0012_L2_a04
+meshstudy3\naca0012_L2_a12
+meshstudy3\naca0012_L3_a04
+meshstudy3\naca0012_L3_a12
+meshstudy3\naca4412_L1_a04
+meshstudy3\naca4412_L1_a12
+meshstudy3\naca4412_L2_a04
+meshstudy3\naca4412_L2_a12
+meshstudy3\naca4412_L3_a04
+meshstudy3\naca4412_L3_a12
