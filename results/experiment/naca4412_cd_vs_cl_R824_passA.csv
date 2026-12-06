@@ -1,0 +1,13 @@
+airfoil,quantity,x,y,method,score,note,source,pass
+4412,cd_vs_cl,-0.6814,0.0115,snap,0.8592567443847656,,"NACA Report 824 (1945), p.141 (PDF p.143), Re=3.0e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+4412,cd_vs_cl,-0.4545,0.0091,snap,0.8954545259475708,,"NACA Report 824 (1945), p.141 (PDF p.143), Re=3.0e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+4412,cd_vs_cl,-0.2666,0.0079,snap,0.863636314868927,,"NACA Report 824 (1945), p.141 (PDF p.143), Re=3.0e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+4412,cd_vs_cl,-0.0522,0.0072,snap,0.863636314868927,,"NACA Report 824 (1945), p.141 (PDF p.143), Re=3.0e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+4412,cd_vs_cl,0.1782,0.0071,snap,0.6850000023841858,,"NACA Report 824 (1945), p.141 (PDF p.143), Re=3.0e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+4412,cd_vs_cl,0.4056,0.0068,snap,0.7045454382896423,,"NACA Report 824 (1945), p.141 (PDF p.143), Re=3.0e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+4412,cd_vs_cl,0.5887,0.0069,snap,0.699999988079071,,"NACA Report 824 (1945), p.141 (PDF p.143), Re=3.0e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+4412,cd_vs_cl,0.8258,0.007,snap,0.6576472520828247,,"NACA Report 824 (1945), p.141 (PDF p.143), Re=3.0e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+4412,cd_vs_cl,1.0273,0.0086,snap,0.8999269604682922,,"NACA Report 824 (1945), p.141 (PDF p.143), Re=3.0e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+4412,cd_vs_cl,1.1684,0.0125,snap,0.9912408590316772,,"NACA Report 824 (1945), p.141 (PDF p.143), Re=3.0e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+4412,cd_vs_cl,1.3175,0.0163,snap,0.8999999761581421,,"NACA Report 824 (1945), p.141 (PDF p.143), Re=3.0e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+4412,cd_vs_cl,1.43,0.0207,snap,0.8331021666526794,,"NACA Report 824 (1945), p.141 (PDF p.143), Re=3.0e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)

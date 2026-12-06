@@ -1,0 +1,22 @@
+# Gate 1 rerun (corrected numerics), then Gate 2 mesh study
+g1\comp_sst
+g1\comp_sa
+g1\inc_sst
+meshstudy\naca2412_L1_a04
+meshstudy\naca2412_L1_a12
+meshstudy\naca2412_L2_a04
+meshstudy\naca2412_L2_a12
+meshstudy\naca2412_L3_a04
+meshstudy\naca2412_L3_a12
+meshstudy\naca4412_L1_a04
+meshstudy\naca4412_L1_a12
+meshstudy\naca4412_L2_a04
+meshstudy\naca4412_L2_a12
+meshstudy\naca4412_L3_a04
+meshstudy\naca4412_L3_a12
+meshstudy\naca0012_L1_a04
+meshstudy\naca0012_L1_a12
+meshstudy\naca0012_L2_a04
+meshstudy\naca0012_L2_a12
+meshstudy\naca0012_L3_a04
+meshstudy\naca0012_L3_a12

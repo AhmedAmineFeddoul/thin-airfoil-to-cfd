@@ -1,0 +1,13 @@
+airfoil,quantity,x,y,method,score,note,source,pass
+2412,cd_vs_cl,-0.6113,0.0098,snap,0.8051943778991699,,"NACA Report 824 (1945), p.136 (PDF p.138), Re=3.1e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+2412,cd_vs_cl,-0.3915,0.0081,snap,0.8363636136054993,,"NACA Report 824 (1945), p.136 (PDF p.138), Re=3.1e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+2412,cd_vs_cl,-0.197,0.0075,snap,0.9141340255737305,,"NACA Report 824 (1945), p.136 (PDF p.138), Re=3.1e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+2412,cd_vs_cl,0.003,0.0069,manual,,,"NACA Report 824 (1945), p.136 (PDF p.138), Re=3.1e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+2412,cd_vs_cl,0.208,0.0064,manual,,,"NACA Report 824 (1945), p.136 (PDF p.138), Re=3.1e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+2412,cd_vs_cl,0.418,0.0063,manual,,,"NACA Report 824 (1945), p.136 (PDF p.138), Re=3.1e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+2412,cd_vs_cl,0.6427,0.0068,snap,0.9668613076210022,,"NACA Report 824 (1945), p.136 (PDF p.138), Re=3.1e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+2412,cd_vs_cl,0.8538,0.0091,snap,0.9053748846054077,,"NACA Report 824 (1945), p.136 (PDF p.138), Re=3.1e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+2412,cd_vs_cl,1.0514,0.0114,snap,0.9868612885475159,,"NACA Report 824 (1945), p.136 (PDF p.138), Re=3.1e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+2412,cd_vs_cl,1.2505,0.0136,snap,0.9912408590316772,,"NACA Report 824 (1945), p.136 (PDF p.138), Re=3.1e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+2412,cd_vs_cl,1.3989,0.0173,snap,0.8787657022476196,,"NACA Report 824 (1945), p.136 (PDF p.138), Re=3.1e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+2412,cd_vs_cl,1.5201,0.0233,snap,0.7961297035217285,,"NACA Report 824 (1945), p.136 (PDF p.138), Re=3.1e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)

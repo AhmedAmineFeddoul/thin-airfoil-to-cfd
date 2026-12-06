@@ -1,0 +1,4 @@
+# Gate 1: TMR NACA 0012 verification (M = 0.15, Re = 6e6, alpha = 10 deg, 897x257 grid)
+gate1\comp_sst
+gate1\comp_sa
+gate1\inc_sst

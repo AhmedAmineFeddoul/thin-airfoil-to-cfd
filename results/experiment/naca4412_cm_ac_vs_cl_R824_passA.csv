@@ -1,0 +1,12 @@
+airfoil,quantity,x,y,method,score,note,source,pass
+4412,cm_ac_vs_cl,-0.6696,-0.0879,snap,0.6954876780509949,,"NACA Report 824 (1945), p.141 (PDF p.143), Re=3.0e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+4412,cm_ac_vs_cl,-0.4625,-0.1008,snap,0.5348667502403259,,"NACA Report 824 (1945), p.141 (PDF p.143), Re=3.0e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+4412,cm_ac_vs_cl,-0.271,-0.092,snap,0.5679827332496643,,"NACA Report 824 (1945), p.141 (PDF p.143), Re=3.0e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+4412,cm_ac_vs_cl,-0.0778,-0.0933,snap,0.6073501706123352,,"NACA Report 824 (1945), p.141 (PDF p.143), Re=3.0e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+4412,cm_ac_vs_cl,0.1492,-0.0917,snap,0.5645985007286072,,"NACA Report 824 (1945), p.141 (PDF p.143), Re=3.0e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+4412,cm_ac_vs_cl,0.3541,-0.0883,snap,0.43360209465026855,,"NACA Report 824 (1945), p.141 (PDF p.143), Re=3.0e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+4412,cm_ac_vs_cl,0.6,-0.0942,snap,0.46970802545547485,,"NACA Report 824 (1945), p.141 (PDF p.143), Re=3.0e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+4412,cm_ac_vs_cl,0.7946,-0.1001,snap,0.6642700433731079,,"NACA Report 824 (1945), p.141 (PDF p.143), Re=3.0e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+4412,cm_ac_vs_cl,0.9894,-0.0992,snap,0.5124419331550598,,"NACA Report 824 (1945), p.141 (PDF p.143), Re=3.0e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+4412,cm_ac_vs_cl,1.1575,-0.0957,snap,0.43583938479423523,,"NACA Report 824 (1945), p.141 (PDF p.143), Re=3.0e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)
+4412,cm_ac_vs_cl,1.4268,-0.0935,snap,0.8849999904632568,,"NACA Report 824 (1945), p.141 (PDF p.143), Re=3.0e6 circles, smooth",A: calibrated crops + symbol snapping (Claude)

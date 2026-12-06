@@ -5,3 +5,6 @@ cfd/**/restart_*.dat
 cfd/**/*.vtu
 cfd/**/flow*.vtk
 *.log
+cfd/meshes/*.su2
+cfd/**/flow.vtu
+cfd/**/restart_flow.dat
