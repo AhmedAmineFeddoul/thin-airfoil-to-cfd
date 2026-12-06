@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+cfd/**/restart_*.dat
+cfd/**/*.vtu
+cfd/**/flow*.vtk
+*.log
