@@ -29,6 +29,8 @@ class CGridSpec:
     r_far: float = 500.0       # distance marched (chords)
     l_wake: float = 500.0      # wake cut length (chords)
     beta_max: float = 0.85 * np.pi   # surface spacing parameter (TE spacing grows as beta_max falls)
+    ds_le: float | None = None       # first surface panel at the LE (chords); with ds_te, replaces beta_max
+    ds_te: float | None = None       # last surface panel at the TE (chords)
 
 
 def growth_for(ds0: float, n: int, total: float) -> float:
@@ -37,11 +39,67 @@ def growth_for(ds0: float, n: int, total: float) -> float:
     return brentq(f, 1.0 + 1e-9, 3.0)
 
 
-def surface(code: str, n_side: int, beta_max: float):
-    """Closed-TE NACA 4-digit surface, LE-clustered, moderate TE spacing.
+def _vinokur(n: int, ds0: float, ds1: float) -> np.ndarray:
+    """Vinokur (1983) two-sided tanh stretching on [0, 1] with n intervals whose first
+    and last intervals are about ds0 and ds1 (fractions of the length)."""
+    xi = np.arange(n + 1) / n
+    s0, s1 = 1.0 / (n * ds0), 1.0 / (n * ds1)
+    a, b = np.sqrt(s0 / s1), np.sqrt(s0 * s1)
+    if b > 1.0 + 1e-9:
+        dy = brentq(lambda y: np.sinh(y) / y - b, 1e-6, 50.0)
+        u = 0.5 * (1.0 + np.tanh(dy * (xi - 0.5)) / np.tanh(0.5 * dy))
+    elif b < 1.0 - 1e-9:
+        dy = brentq(lambda y: np.sin(y) / y - b, 1e-6, np.pi - 1e-6)
+        u = 0.5 * (1.0 + np.tan(dy * (xi - 0.5)) / np.tan(0.5 * dy))
+    else:
+        u = xi
+    return u / (a + (1.0 - a) * u)
+
+
+def _stretched(n: int, length: float, ds0: float, ds1: float) -> np.ndarray:
+    """Arc-length stations 0..length with end spacings ds0, ds1 (fixed-point corrected)."""
+    t0, t1 = ds0 / length, ds1 / length
+    for _ in range(30):
+        s = _vinokur(n, t0, t1)
+        d = np.diff(s)
+        t0 *= (ds0 / length) / d[0]
+        t1 *= (ds1 / length) / d[-1]
+    return s * length
+
+
+def _side(code: str, upper: bool):
+    m, p, t = parse_naca4(code)
+    b = np.linspace(0.0, np.pi, 20001)
+    xc = 0.5 * (1.0 - np.cos(b))
+    yt = thickness(xc, t, closed=True)
+    yc, dyc = camber(xc, m, p)
+    th = np.arctan(dyc)
+    sgn = 1.0 if upper else -1.0
+    return np.column_stack([xc - sgn * yt * np.sin(th), yc + sgn * yt * np.cos(th)])
+
+
+def surface(code: str, n_side: int, beta_max: float, ds_le: float | None = None, ds_te: float | None = None):
+    """Closed-TE NACA 4-digit surface.
+
+    Default (ds_le, ds_te None): cosine-type spacing in x up to beta_max (v1/v2 meshes).
+    With ds_le and ds_te: two-sided tanh (Vinokur) spacing in arc length on each side,
+    first panel ds_le at the LE and last panel ds_te at the TE (chords). NASA's TMR
+    897x257 NACA 0012 grid has about 1e-4 at the LE and 1e-3 at the TE.
 
     Returns lower (TE->LE) and upper (LE->TE) arrays that share the LE point.
     """
+    if ds_le is not None and ds_te is not None:
+        sides = []
+        for upper in (True, False):
+            P = _side(code, upper)
+            s = np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(P, axis=0).T))])
+            st = _stretched(n_side - 1, s[-1], ds_le, ds_te)
+            Q = np.column_stack([np.interp(st, s, P[:, 0]), np.interp(st, s, P[:, 1])])
+            Q[0] = (0.0, 0.0)
+            Q[-1] = (1.0, 0.0)
+            sides.append(Q)
+        up, lo = sides
+        return lo[::-1], up
     m, p, t = parse_naca4(code)
     b = np.linspace(0.0, beta_max, n_side)
     xc = (1.0 - np.cos(b)) / (1.0 - np.cos(beta_max))
@@ -56,7 +114,7 @@ def surface(code: str, n_side: int, beta_max: float):
 
 
 def inner_cline(code: str, spec: CGridSpec):
-    lo, up = surface(code, spec.n_side, spec.beta_max)
+    lo, up = surface(code, spec.n_side, spec.beta_max, spec.ds_le, spec.ds_te)
     ds_te = np.hypot(*(up[-1] - up[-2]))
     g = growth_for(ds_te, spec.n_wake, spec.l_wake)
     xw = 1.0 + ds_te * (g ** np.arange(1, spec.n_wake + 1) - 1) / (g - 1)

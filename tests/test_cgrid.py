@@ -46,3 +46,15 @@ def test_wake_cells_not_sheared(grid):
 def test_no_sliver_cells_anywhere(grid):
     X, _, _ = grid
     assert min_angles(X).min() > 10.0
+
+
+@pytest.mark.parametrize("code", ["2412", "4412", "0012"])
+def test_surface_end_spacing(code):
+    """ds_le / ds_te set the first (LE) and last (TE) surface panel lengths on each side."""
+    from airfoilkit.cgrid import surface
+    lo, up = surface(code, 181, 0.85 * np.pi, ds_le=2e-4, ds_te=1.4e-3)
+    for side in (up, lo[::-1]):                      # both LE -> TE
+        d = np.hypot(*np.diff(side, axis=0).T)
+        assert d[0] == pytest.approx(2e-4, rel=0.1)
+        assert d[-1] == pytest.approx(1.4e-3, rel=0.1)
+        assert np.all(d[1:] / d[:-1] < 1.25) and np.all(d[1:] / d[:-1] > 0.8)   # smooth stretching
