@@ -8,3 +8,5 @@ cfd/**/flow*.vtk
 cfd/meshes/*.su2
 cfd/**/flow.vtu
 cfd/**/restart_flow.dat
+cfd/meshes_v2/
+cfd/meshes_c2d/
