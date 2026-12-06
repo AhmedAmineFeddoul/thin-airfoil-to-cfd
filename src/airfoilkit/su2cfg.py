@@ -64,7 +64,7 @@ MESH_FORMAT= SU2
 RESTART_SOL= {restart}
 SOLUTION_FILENAME= {solution}
 RESTART_FILENAME= restart_flow.dat
-OUTPUT_FILES= ( RESTART, PARAVIEW, SURFACE_CSV )
+OUTPUT_FILES= ( {outputs} )
 TABULAR_FORMAT= CSV
 CONV_FILENAME= history
 VOLUME_FILENAME= flow
@@ -77,9 +77,14 @@ SCREEN_WRT_FREQ_INNER= 50
 """
 
 
+def _outputs(volume: bool) -> str:
+    """SURFACE_CSV holds only the solved variables in SU2 8; SURFACE_TECPLOT_ASCII adds Cp, Cf and y+."""
+    return ", ".join(["RESTART"] + (["PARAVIEW"] if volume else []) + ["SURFACE_CSV", "SURFACE_TECPLOT_ASCII"])
+
+
 def compressible(alpha_deg: float, mesh: str, model: str = "SST", mach: float = 0.15, re: float = 6.0e6,
                  iters: int = 8000, restart: bool = False, solution: str = "solution_flow.dat",
-                 note: str = "") -> str:
+                 note: str = "", volume: bool = True) -> str:
     head = f"""% {note}
 SOLVER= RANS
 KIND_TURB_MODEL= {model}
@@ -99,11 +104,13 @@ MUSCL_KAPPA_FLOW= 0.5
     return (head + NUMERICS.format(cfl0=10.0, cflmin=10.0, cflmax=1000.0)
             + COMMON.format(iters=iters, resvar="DENSITY", resmin=-11,
                             turbres="RMS_NU_TILDE" if model == "SA" else "RMS_TKE",
-                            mesh=mesh, restart="YES" if restart else "NO", solution=solution))
+                            mesh=mesh, restart="YES" if restart else "NO", solution=solution,
+                            outputs=_outputs(volume)))
 
 
 def incompressible(alpha_deg: float, mesh: str, re: float = 3.0e6, iters: int = 8000,
-                   restart: bool = False, solution: str = "solution_flow.dat", note: str = "") -> str:
+                   restart: bool = False, solution: str = "solution_flow.dat", note: str = "",
+                   volume: bool = True) -> str:
     a = math.radians(alpha_deg)
     head = f"""% {note}
 SOLVER= INC_RANS
@@ -121,4 +128,5 @@ MU_CONSTANT= {1.0 / re:.8e}
 """
     return (head + NUMERICS.format(cfl0=10.0, cflmin=10.0, cflmax=1000.0)
             + COMMON.format(iters=iters, resvar="PRESSURE", resmin=-12, turbres="RMS_TKE",
-                            mesh=mesh, restart="YES" if restart else "NO", solution=solution))
+                            mesh=mesh, restart="YES" if restart else "NO", solution=solution,
+                            outputs=_outputs(volume)))
