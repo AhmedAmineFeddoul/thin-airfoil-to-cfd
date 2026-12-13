@@ -15,7 +15,7 @@ This covers, in particular:
 You may share and adapt them for any purpose, including commercial use, provided you give credit:
 
 > Ahmed Amine Feddoul, *From Thin Airfoil Theory to CFD: NACA 0012, 2412, 4412 at Re = 3e6*, 2026.
-> https://github.com/AhmedAmineFeddoul/thin-airfoil-to-cfd
+> https://github.com/AhmedAmineFeddoul/thin-airfoil-to-cfd, doi:10.5281/zenodo.25141041
 
 ## Third-party source data
 

@@ -1,5 +1,7 @@
 # From Thin Airfoil Theory to CFD: NACA 0012, 2412, 4412 at Re = 3e6
 
+[![DOI](https://zenodo.org/badge/1486030919.svg)](https://doi.org/10.5281/zenodo.25141041)
+
 Lift, moment and drag of three NACA sections from four models of increasing fidelity,
 each verified on its own and then compared with wind-tunnel data.
 
@@ -26,4 +28,4 @@ Put SU2 in `..\bin` (as in the Aero Project folder) and double-click a `RUN_*.ba
 Meshes are generated with `src/airfoilkit/cgrid.py` (not stored in git).
 
 ## Licence
-Code: MIT (`LICENSE`). Data and figures: CC BY 4.0 (`LICENSE-DATA.md`). The NACA, NASA and other source data in `data/tmr/` keep their original terms. To cite this project, use `CITATION.cff` (GitHub shows it as "Cite this repository").
+Code: MIT (`LICENSE`). Data and figures: CC BY 4.0 (`LICENSE-DATA.md`). The NACA, NASA and other source data in `data/tmr/` keep their original terms. To cite this project, use the Zenodo DOI [10.5281/zenodo.25141041](https://doi.org/10.5281/zenodo.25141041) (all versions) or `CITATION.cff` (GitHub shows it as "Cite this repository").

@@ -11,8 +11,16 @@ type: software
 authors:
   - family-names: Feddoul
     given-names: Ahmed Amine
-version: "1.0"
+version: "1.0.1"
 date-released: "2026-12-13"
+doi: "10.5281/zenodo.25141041"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25141041"
+    description: "Concept DOI: all versions (resolves to the latest)"
+  - type: doi
+    value: "10.5281/zenodo.25141042"
+    description: "Version 1.0 (course project, December 2026)"
 license: MIT
 repository-code: "https://github.com/AhmedAmineFeddoul/thin-airfoil-to-cfd"
 keywords:
