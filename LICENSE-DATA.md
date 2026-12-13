@@ -20,6 +20,8 @@ You may share and adapt them for any purpose, including commercial use, provided
 ## Third-party source data
 
 The original wind-tunnel measurements come from NACA Report 824 (Abbott, von Doenhoff and Stivers, 1945)
-and NASA TM-4074 (Ladson, 1988). The reference files in `data/tmr/` come from the NASA Langley Turbulence
-Modeling Resource. These source documents and data are works of the U.S. government; this licence does not
-apply to them. It applies to this project's own digitization, processing and results.
+and NASA TM-4074 (Ladson, 1988), which are works of the U.S. government. The reference files in `data/tmr/`
+were downloaded from the NASA Langley Turbulence Modeling Resource, which compiles published experiments
+(including Gregory and O'Reilly's NPL measurements) and CFL3D results. All of these source documents and
+data stay under their original terms; this licence does not apply to them. It applies to this project's own
+digitization, processing and results.
