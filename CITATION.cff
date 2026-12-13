@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "From Thin Airfoil Theory to CFD: NACA 0012, 2412, 4412 at Re = 3e6"
+abstract: >-
+  Lift, moment and drag of three NACA four-digit sections from four models of
+  increasing fidelity (thin airfoil theory, a vortex panel code, XFOIL and SU2
+  RANS with k-omega SST), each verified and compared with NACA Report 824 and
+  NASA TM-4074 wind-tunnel data, including an uncertainty-quantified
+  re-digitization of Report 824.
+type: software
+authors:
+  - family-names: Feddoul
+    given-names: Ahmed Amine
+version: "1.0"
+date-released: "2026-12-13"
+license: MIT
+repository-code: "https://github.com/AhmedAmineFeddoul/thin-airfoil-to-cfd"
+keywords:
+  - aerodynamics
+  - airfoil
+  - CFD
+  - SU2
+  - XFOIL
+  - thin airfoil theory
+  - panel method
+  - NACA Report 824

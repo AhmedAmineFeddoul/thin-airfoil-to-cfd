@@ -24,3 +24,6 @@ each verified on its own and then compared with wind-tunnel data.
 ## Running the CFD on Windows
 Put SU2 in `..\bin` (as in the Aero Project folder) and double-click a `RUN_*.bat` in `cfd/`.
 Meshes are generated with `src/airfoilkit/cgrid.py` (not stored in git).
+
+## Licence
+Code: MIT (`LICENSE`). Data and figures: CC BY 4.0 (`LICENSE-DATA.md`). The NACA and NASA source data are U.S. government works. To cite this project, use `CITATION.cff` (GitHub shows it as "Cite this repository").
